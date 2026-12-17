@@ -1,0 +1,25 @@
+{
+    "name": "agend.ai-monorepo",
+    "private": true,
+    "scripts": {
+        "up": "docker compose up --build",
+        "up:d": "docker compose up -d --build",
+        "down": "docker compose down",
+        "logs:api": "docker compose logs -f api",
+
+        "chatbot:up": "docker compose --profile chatbot up -d n8n",
+        "chatbot:down": "docker compose --profile chatbot stop n8n",
+        "n8n:export": "docker compose --profile chatbot exec n8n n8n export:workflow --all --separate --output=/data/workflows",
+        "n8n:import": "docker compose --profile chatbot exec n8n n8n import:workflow --separate --input=/data/workflows",
+
+        "api:build": "docker compose run --rm api dotnet build AgendAi.slnx",
+        "api:test:unit": "docker compose run --rm api dotnet test tests/AgendAi.Domain.Tests",
+        "api:test:integration": "dotnet test api/tests/AgendAi.Integration.Tests --artifacts-path api/.artifacts-win",
+        "api:db:update": "docker compose exec api dotnet ef database update --project src/AgendAi.Infrastructure --startup-project src/AgendAi.API",
+        "api:migration:add": "docker compose exec api dotnet ef migrations add --project src/AgendAi.Infrastructure --startup-project src/AgendAi.API",
+
+        "web:lint": "npm --prefix web run lint",
+        "web:build": "npm --prefix web run build",
+        "mobile:typecheck": "npm --prefix mobile run typecheck"
+    }
+}

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgendAi.API/AgendAi.API.csproj" />
+    <Project Path="src/AgendAi.Application/AgendAi.Application.csproj" />
+    <Project Path="src/AgendAi.Domain/AgendAi.Domain.csproj" />
+    <Project Path="src/AgendAi.Infrastructure/AgendAi.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgendAi.Domain.Tests/AgendAi.Domain.Tests.csproj" />
+    <Project Path="tests/AgendAi.Integration.Tests/AgendAi.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

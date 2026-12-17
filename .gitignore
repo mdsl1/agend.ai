@@ -1,0 +1,17 @@
+.env
+
+.vs/
+.vscode/*
+
+**/node_modules/
+web/dist/
+.eslintcache
+*.log
+
+mobile/.expo/
+
+**/bin/
+**/obj/
+**/.artifacts-win/
+
+.idea/
